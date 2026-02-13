@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Liste des Entrées</title>
+</head>
+<body>
+    <h1>Liste des Entrées</h1>
+    <a href="{{ url_for('web_ui.create') }}">Ajouter une entrée</a>
+    <a href="{{ url_for('web_ui.export') }}">Exporter en CSV</a>
+    <a href="{{ url_for('web_ui.import_csv') }}">Importer un fichier CSV</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Montant</th>
+                <th>Catégorie</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+                <tr>
+                    <td>{{ entry.name }}</td>
+                    <td>{{ entry.amount }}</td>
+                    <td>{{ entry.category }}</td>
+                    <td>
+                        <a href="{{ url_for('web_ui.update', id=entry.id) }}">Modifier</a>
+                        <form id="button" action="{{ url_for('web_ui.delete', id=entry.id) }}" method="post" style="display:inline;">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

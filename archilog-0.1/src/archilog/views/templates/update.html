@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Modifier une Entrée</title>
+</head>
+<body>
+    <h1>Modifier l'Entrée</h1>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}  <!-- Protction CSRF -->
+
+        <p>
+            {{ form.name.label }}<br>
+            {{ form.name(class="input-text") }}
+            {% if form.name.errors %}
+                <span class="error">{{ form.name.errors[0] }}</span>
+            {% endif %}
+        </p>
+
+        <p>
+            {{ form.amount.label }}<br>
+            {{ form.amount(class="input-text", step="0.01") }}
+            {% if form.amount.errors %}
+                <span class="error">{{ form.amount.errors[0] }}</span>
+            {% endif %}
+        </p>
+
+        <p>
+            {{ form.category.label }}<br>
+            {{ form.category(class="input-text") }}
+        </p>
+
+        <button type="submit" class="btn">Mettre à jour</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('web_ui.index') }}" class="btn-back">Retour à la liste</a>
+</body>
+</html>

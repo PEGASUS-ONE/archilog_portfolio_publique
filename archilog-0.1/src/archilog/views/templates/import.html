@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Importer un Fichier CSV</title>
+</head>
+<body>
+    <h1>Importer un Fichier CSV</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}  <!-- CSRF -->
+
+        <p>
+            {{ form.csv_file.label }}<br>
+            {{ form.csv_file(class="input-file") }}
+            {% if form.csv_file.errors %}
+                <span class="error">{{ form.csv_file.errors[0] }}</span>
+            {% endif %}
+        </p>
+
+        <button type="submit" class="btn">Importer</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('web_ui.index') }}" class="btn-back">Retour à la liste</a>
+</body>
+</html>
